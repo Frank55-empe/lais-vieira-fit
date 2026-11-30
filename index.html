@@ -2,95 +2,25 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lais Vieira Fit Links</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Manrope:wght@400;500;600&display=swap">
 <style>
-/* Layout: cartão de perfil com capa em gradiente, foto sobreposta, botões com miniatura, galeria de 3 posts e faixa de destaque */
-:root {
-  --bg: #fbe9ee; --surface: #fff7f9; --fg: #3a1830; --muted: #84596f;
-  --accent: #cf2e68; --ink: #ffffff; --line: #f0cdd9; --ring: #cf2e68;
-  --cover1: #b3174f; --cover2: #ff9fc0;
-  --radius: 999px;
-  --f-display: 'Bricolage Grotesque', system-ui, sans-serif; --f-body: 'Manrope', system-ui, sans-serif;
-  
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1d0f1a; --surface: #2a1625; --fg: #fbe9f1; --muted: #c79bb4; --accent: #ff6b9d; --ink: #2a0716; --line: #3d2236; --ring: #ff6b9d; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg: #1d0f1a; --surface: #2a1625; --fg: #fbe9f1; --muted: #c79bb4; --accent: #ff6b9d; --ink: #2a0716; --line: #3d2236; --ring: #ff6b9d; color-scheme: dark; }
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font-family: var(--f-body); font-size: 16px; line-height: 1.45;
-  padding-block: 20px 40px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-main { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; }
-.cover {
-  width: 100%; height: 132px; border-radius: 22px;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(255,255,255,.28) 0 2px, transparent 3px) 0 0 / 22px 22px,
-    linear-gradient(135deg, var(--cover1), var(--cover2));
-}
-.avatar {
-  width: 124px; height: 124px; border-radius: 50%; margin-top: -76px; object-fit: cover; display: block;
-  border: 4px solid var(--ring); background: var(--surface);
-  box-shadow: 0 0 0 5px var(--bg);
-}
-header { text-align: center; display: flex; flex-direction: column; gap: 6px; margin-top: -4px; }
-h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 32px; line-height: 1.05; text-wrap: balance; }
-.handle { margin: 0; color: var(--muted); font-size: 14px; letter-spacing: .02em; }
-.tagline { margin: 6px 0 0; font-size: 15px; text-wrap: balance; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0; padding: 0; list-style: none; }
-.chips li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 500; }
-.links { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; }
-.btn {
-  display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 9px 16px 9px 10px;
-  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
-  color: var(--fg); text-decoration: none; transition: transform .15s ease, border-color .15s ease;
-}
-.thumb {
-  flex: none; width: 48px; height: 48px; border-radius: min(var(--radius), 14px); display: grid; place-items: center;
-  background: var(--line); background: color-mix(in srgb, var(--accent) 16%, var(--surface));
-  color: var(--ring);
-}
-.txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.txt b { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
-.txt small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-.go { flex: none; opacity: .45; }
-.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-.btn.main { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-.btn.main small { color: var(--ink); opacity: .8; }
-.btn.main .thumb { background: rgba(255,255,255,.22); color: var(--ink); }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.gallery { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-.gallery h2 { margin: 0; font-family: var(--f-display); font-size: 18px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.grid a { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-.grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.promo {
-  width: 100%; padding: 22px 20px; border-radius: 22px;
-  background: linear-gradient(135deg, var(--cover1), var(--cover2)); color: #fff;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.promo h2 { margin: 0; font-family: var(--f-display); font-size: 26px; line-height: 1.1; text-wrap: balance; }
-.promo p { margin: 0; font-size: 15px; }
-.promo a {
-  align-self: flex-start; margin-top: 4px; padding: 11px 22px; border-radius: var(--radius);
-  background: #fff; color: #1a1a1a; font-weight: 700; text-decoration: none;
-}
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
-.products { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-.products h2 { margin: 0; font-family: var(--f-display); font-size: 18px; }
-.products-list { display: flex; flex-direction: column; gap: 10px; }
-.product-card { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--fg); text-decoration: none; }
-.product-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-.product-card img { width: 62px; height: 62px; flex: none; object-fit: cover; border-radius: 12px; background: var(--line); }
-.product-card .product-copy { min-width: 0; flex: 1; }
-.product-card b, .product-card small { display: block; overflow-wrap: anywhere; }
-.product-card b { font-size: 15px; }
-.product-card small { color: var(--muted); font-size: 12px; margin-top: 3px; }
-.product-card .product-cta { flex: none; color: var(--accent); font-weight: 700; font-size: 12px; }
-.products-status { color: var(--muted); font-size: 13px; text-align: center; }
+:root{--bg:#fbe9ee;--surface:#fff7f9;--fg:#3a1830;--muted:#84596f;--accent:#cf2e68;--line:#f0cdd9;--cover1:#b3174f;--cover2:#ff9fc0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Manrope,system-ui,sans-serif;padding:20px 16px 40px}main{max-width:440px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:20px}.cover{width:100%;height:132px;border-radius:22px;background:radial-gradient(circle at 15% 20%,#ffffff47 0 2px,transparent 3px) 0 0/22px 22px,linear-gradient(135deg,var(--cover1),var(--cover2))}.avatar{width:124px;height:124px;border-radius:50%;margin-top:-76px;object-fit:cover;border:4px solid var(--accent);background:var(--surface);box-shadow:0 0 0 5px var(--bg)}header{text-align:center;display:flex;flex-direction:column;gap:6px;margin-top:-4px}h1{margin:0;font:700 32px/1.05 'Bricolage Grotesque',system-ui,sans-serif}.handle,.tagline{margin:0;color:var(--muted)}.tagline{margin-top:6px;color:var(--fg)}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0;padding:0;list-style:none}.chips li{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px}.links,.products{width:100%;display:flex;flex-direction:column;gap:12px}.btn,.product{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 16px 10px 10px;border-radius:20px;background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none}.btn.main{background:var(--accent);border-color:var(--accent);color:white}.thumb{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#cf2e6829;font-size:24px}.txt{flex:1;display:flex;flex-direction:column}.txt b{font-size:16px}.txt small,.product small,.status{color:var(--muted);font-size:13px}.go{opacity:.45}.gallery{width:100%}.gallery h2,.products h2{font:700 18px 'Bricolage Grotesque',system-ui,sans-serif;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.promo{width:100%;padding:22px 20px;border-radius:22px;background:linear-gradient(135deg,var(--cover1),var(--cover2));color:#fff}.promo h2{margin:0 0 8px;font:700 26px 'Bricolage Grotesque',system-ui,sans-serif}.promo p{margin:0 0 12px}.promo a{display:inline-block;padding:11px 22px;border-radius:999px;background:#fff;color:#1a1a1a;font-weight:700;text-decoration:none}.product{min-height:78px;padding:8px 10px}.product img{width:62px;height:62px;object-fit:cover;border-radius:12px;background:var(--line)}.product-copy{min-width:0;flex:1}.product b,.product small{display:block;overflow-wrap:anywhere}.product-cta{color:var(--accent);font-weight:700;font-size:12px}.status{text-align:center}
 </style>
+</head>
+<body>
+<main>
+<div class="cover"></div>
+<img class="avatar" src="https://i.imgur.com/8Km9tLL.jpeg" alt="Foto de Lais Vieira">
+<header><h1>Lais Vieira Fit</h1><p class="handle">@laisvieirafit | Receitas Fit</p><p class="tagline">Receitas práticas e dicas para uma vida mais leve e saudável.</p></header>
+<ul class="chips"><li>Receitas fit</li><li>Emagrecimento</li><li>Saúde</li><li>Bem-estar</li></ul>
+<nav class="links"><a class="btn main" href="https://frank55-empe.github.io/achatinho/" target="_blank" rel="noopener"><span class="thumb">🛍️</span><span class="txt"><b>Achadinho da Bio</b><small>Meus achados para você</small></span><span class="go">›</span></a><a class="btn" href="https://www.instagram.com/laisvieirafit/" target="_blank" rel="noopener"><span class="thumb">📸</span><span class="txt"><b>Instagram</b><small>Acompanhe minhas receitas</small></span><span class="go">›</span></a><a class="btn" href="https://www.whatsapp.com/channel/0029VbDTaKR2ER6eQmoMoW3e" target="_blank" rel="noopener"><span class="thumb">📣</span><span class="txt"><b>Canal WhatsApp</b><small>Receba novidades e ofertas</small></span><span class="go">›</span></a></nav>
+<section class="gallery"><h2>Últimos conteúdos no Instagram</h2><div class="grid"><a href="https://www.instagram.com/laisvieirafit/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80" alt="Receita saudável"></a><a href="https://www.instagram.com/laisvieirafit/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80" alt="Alimentação saudável"></a><a href="https://www.instagram.com/laisvieirafit/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&q=80" alt="Salada fit"></a></div></section>
+<section class="products"><h2>Achadinhos para você</h2><div id="products-list"><p class="status">Carregando produtos...</p></div></section>
+<section class="promo"><h2>Achadinho da Bio</h2><p>Os achados que eu separei para você, num lugar só.</p><a href="https://frank55-empe.github.io/achatinho/" target="_blank" rel="noopener">Ver achadinhos</a></section>
+</main>
+<script>
+(()=>{const PROFILE='laisvieirafit',CSV='https://docs.google.com/spreadsheets/d/1focuiVL2_WFDQ0P8yileemDf0JwM0HPoKE9XNFTW4Vo/gviz/tq?tqx=out:csv&gid=619810897',list=document.getElementById('products-list');const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const parse=t=>{let a=[],r=[],c='',q=false;for(let i=0;i<t.length;i++){let x=t[i],n=t[i+1];if(x==='"'&&q&&n==='"'){c+='"';i++}else if(x==='"')q=!q;else if(x===','&&!q){r.push(c.trim());c=''}else if((x==='\n'||x==='\r')&&!q){if(x==='\r'&&n==='\n')i++;r.push(c.trim());if(r.some(Boolean))a.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c.trim());a.push(r)}return a};const show=rows=>{list.replaceChildren();if(!rows.length){list.innerHTML='<p class="status">Nenhum produto fit disponível no momento.</p>';return}rows.slice(0,12).forEach(p=>{let a=document.createElement('a');a.className='product';a.href=p[12];a.target='_blank';a.rel='noopener sponsored';a.innerHTML='<img loading="lazy" src="'+(p[6]||'')+'" alt="Produto"><span class="product-copy"><b>'+p[3]+'</b><small>'+[p[4],p[7]].filter(Boolean).join(' · ')+'</small></span><span class="product-cta">Ver oferta</span>';list.append(a)})};fetch(CSV+'&_t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{let rows=parse(t).filter(p=>norm(p[1])==='sim'&&p[3]&&p[12]);let fit=['receita','dieta','fit','fitness','emagrecimento','cozinha','alimento','liquidificador','air fryer','cafeteira'];let out=rows.filter(p=>norm([p[13],p[14],p[3],p[4],p[5],p[6]].join(' ')).includes('laisvieirafit')||fit.some(x=>norm([p[3],p[4],p[5],p[6],p[14]].join(' ')).includes(x)));show(out)}).catch(()=>{list.innerHTML='<p class="status">Produtos temporariamente indisponíveis.</p>'})})();
+</script>
+</body></html>
